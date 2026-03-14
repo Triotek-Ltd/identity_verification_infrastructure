@@ -1,0 +1,8 @@
+{
+  "id": "verified_profiles",
+  "title": "Verified Profiles",
+  "app_id": "identity_verification_infrastructure",
+  "module_id": "identity_verification",
+  "type": "submodule",
+  "status": "draft"
+}

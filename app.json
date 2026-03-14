@@ -1,0 +1,12 @@
+{
+  "id": "identity_verification_infrastructure",
+  "title": "My Plug App",
+  "bundle_id": "integration",
+  "module_registry": "modules.json",
+  "config_manifest": "config/3plug.app.json",
+  "license": {
+    "id": "CUSTOM-PROPRIETARY",
+    "type": "proprietary_custom",
+    "terms_ref": "LICENSE"
+  }
+}

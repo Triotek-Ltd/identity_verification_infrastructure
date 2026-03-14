@@ -1,0 +1,27 @@
+{
+  "doc_key": "biometric_check_case",
+  "doc_title": "Biometric Check Case",
+  "doc_kind": "workflow_case",
+  "status": "draft",
+  "module_id": "biometric_verification",
+  "submodule_id": "biometric_checks",
+  "app_id": "identity_verification_infrastructure",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "workflow_case",
+  "classification": {
+    "archetype": "workflow_case",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "identity_verification_infrastructure",
+    "module": "biometric_verification",
+    "submodule": "biometric_checks",
+    "reference_doc_id": "biometric_check_case",
+    "evidence_gaps": [
+      "liveness-check model",
+      "retry policy"
+    ]
+  }
+}

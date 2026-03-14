@@ -1,0 +1,7 @@
+{
+  "docs": [
+    "biometric_check_case",
+    "biometric_match_result",
+    "biometric_event_log"
+  ]
+}

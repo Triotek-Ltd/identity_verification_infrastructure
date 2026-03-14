@@ -1,0 +1,8 @@
+{
+  "id": "identity_checks",
+  "title": "Identity Checks",
+  "app_id": "identity_verification_infrastructure",
+  "module_id": "identity_verification",
+  "type": "submodule",
+  "status": "draft"
+}

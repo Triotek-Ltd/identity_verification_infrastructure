@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "biometric_checks",
+    "biometric_events"
+  ]
+}

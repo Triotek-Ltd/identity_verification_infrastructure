@@ -1,0 +1,8 @@
+{
+  "id": "fraud_detection",
+  "title": "Fraud Detection",
+  "app_id": "identity_verification_infrastructure",
+  "type": "module",
+  "status": "draft",
+  "supports_submodules": true
+}

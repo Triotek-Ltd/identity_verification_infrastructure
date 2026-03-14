@@ -1,0 +1,8 @@
+{
+  "modules": [
+    "biometric_verification",
+    "document_verification",
+    "fraud_detection",
+    "identity_verification"
+  ]
+}

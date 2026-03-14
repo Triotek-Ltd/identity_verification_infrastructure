@@ -1,0 +1,8 @@
+{
+  "docs": [
+    "fraud_alert",
+    "fraud_rule",
+    "fraud_review_case",
+    "watchlist_match"
+  ]
+}

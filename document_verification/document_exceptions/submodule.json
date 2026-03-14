@@ -1,0 +1,8 @@
+{
+  "id": "document_exceptions",
+  "title": "Document Exceptions",
+  "app_id": "identity_verification_infrastructure",
+  "module_id": "document_verification",
+  "type": "submodule",
+  "status": "draft"
+}

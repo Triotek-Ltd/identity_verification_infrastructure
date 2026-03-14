@@ -1,0 +1,27 @@
+{
+  "doc_key": "watchlist_match",
+  "doc_title": "Watchlist Match",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "fraud_detection",
+  "submodule_id": "fraud_review",
+  "app_id": "identity_verification_infrastructure",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "identity_verification_infrastructure",
+    "module": "fraud_detection",
+    "submodule": "fraud_review",
+    "reference_doc_id": "watchlist_match",
+    "evidence_gaps": [
+      "watchlist taxonomy",
+      "false-positive handling"
+    ]
+  }
+}

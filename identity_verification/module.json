@@ -1,0 +1,8 @@
+{
+  "id": "identity_verification",
+  "title": "Identity Verification",
+  "app_id": "identity_verification_infrastructure",
+  "type": "module",
+  "status": "draft",
+  "supports_submodules": true
+}

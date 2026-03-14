@@ -1,0 +1,8 @@
+{
+  "id": "biometric_events",
+  "title": "Biometric Events",
+  "app_id": "identity_verification_infrastructure",
+  "module_id": "biometric_verification",
+  "type": "submodule",
+  "status": "draft"
+}

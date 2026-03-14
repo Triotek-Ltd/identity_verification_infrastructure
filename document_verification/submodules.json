@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "document_checks",
+    "document_exceptions"
+  ]
+}

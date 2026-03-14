@@ -1,0 +1,27 @@
+{
+  "doc_key": "fraud_alert",
+  "doc_title": "Fraud Alert",
+  "doc_kind": "transaction",
+  "status": "draft",
+  "module_id": "fraud_detection",
+  "submodule_id": "fraud_alerting",
+  "app_id": "identity_verification_infrastructure",
+  "base_action_profile": "base_record_actions",
+  "doc_archetype": "transaction",
+  "classification": {
+    "archetype": "transaction",
+    "bundle": "integration"
+  },
+  "planning_source": {
+    "type": "reference_doc_generation_manifest",
+    "bundle": "integration",
+    "app": "identity_verification_infrastructure",
+    "module": "fraud_detection",
+    "submodule": "fraud_alerting",
+    "reference_doc_id": "fraud_alert",
+    "evidence_gaps": [
+      "severity model",
+      "alert deduplication"
+    ]
+  }
+}

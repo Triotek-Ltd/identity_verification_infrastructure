@@ -1,0 +1,8 @@
+{
+  "id": "biometric_checks",
+  "title": "Biometric Checks",
+  "app_id": "identity_verification_infrastructure",
+  "module_id": "biometric_verification",
+  "type": "submodule",
+  "status": "draft"
+}

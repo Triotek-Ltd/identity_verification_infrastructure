@@ -1,0 +1,6 @@
+{
+  "submodules": [
+    "identity_checks",
+    "verified_profiles"
+  ]
+}
