@@ -65,7 +65,10 @@
       "workflow_state"
     ],
     "field_purposes": {
-      "workflow_state": "lifecycle_state"
+      "workflow_state": "lifecycle_state",
+      "related_verification_result": "relation_collection",
+      "related_verified_identity_profile": "relation_collection",
+      "related_fraud_alert": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -106,7 +109,45 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "verification_result",
+        "verified_identity_profile",
+        "fraud_alert"
+      ],
+      "borrowed_fields": [
+        "subject context from customer/account/user records where linked"
+      ],
+      "inferred_roles": [
+        "account owner",
+        "case owner"
+      ]
+    },
+    "actors": [
+      "account owner",
+      "case owner"
+    ],
+    "action_actors": {
+      "create": [
+        "account owner"
+      ],
+      "submit": [
+        "account owner"
+      ],
+      "review": [
+        "case owner"
+      ],
+      "close": [
+        "account owner"
+      ],
+      "archive": [
+        "account owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "verification_result",
     "verified_identity_profile",

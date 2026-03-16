@@ -64,7 +64,11 @@
       "workflow_state"
     ],
     "field_purposes": {
-      "workflow_state": "lifecycle_state"
+      "workflow_state": "lifecycle_state",
+      "related_fraud_alert": "relation_collection",
+      "related_watchlist_match": "relation_collection",
+      "related_chargeback_case": "relation_collection",
+      "related_access_exception_case": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -104,7 +108,44 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "fraud_alert",
+        "watchlist_match",
+        "chargeback_case",
+        "access_exception_case"
+      ],
+      "borrowed_fields": [
+        "source-alert context from fraud_alert"
+      ],
+      "inferred_roles": [
+        "case owner"
+      ]
+    },
+    "actors": [
+      "case owner"
+    ],
+    "action_actors": {
+      "create": [
+        "case owner"
+      ],
+      "assign": [
+        "case owner"
+      ],
+      "confirm": [
+        "case owner"
+      ],
+      "close": [
+        "case owner"
+      ],
+      "archive": [
+        "case owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "fraud_alert",
     "watchlist_match",

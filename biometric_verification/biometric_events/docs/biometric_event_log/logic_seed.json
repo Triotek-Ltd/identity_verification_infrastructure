@@ -56,7 +56,9 @@
     ],
     "field_purposes": {
       "workflow_state": "lifecycle_state",
-      "posting_date": "posting_date"
+      "posting_date": "posting_date",
+      "related_biometric_check_case": "relation_collection",
+      "related_biometric_match_result": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -89,7 +91,33 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "biometric_check_case",
+        "biometric_match_result"
+      ],
+      "borrowed_fields": [
+        "case/provider context from linked docs"
+      ],
+      "inferred_roles": [
+        "case owner"
+      ]
+    },
+    "actors": [
+      "case owner"
+    ],
+    "action_actors": {
+      "record": [
+        "case owner"
+      ],
+      "archive": [
+        "case owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "biometric_check_case",
     "biometric_match_result"

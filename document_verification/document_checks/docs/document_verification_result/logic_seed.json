@@ -60,7 +60,10 @@
       "party": "primary_party",
       "currency": "currency_code",
       "total_amount": "total_amount",
-      "validity_status": "status_flag"
+      "validity_status": "status_flag",
+      "related_document_check_case": "relation_collection",
+      "related_document_exception_case": "relation_collection",
+      "related_verified_identity_profile": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -95,7 +98,34 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "document_check_case",
+        "document_exception_case",
+        "verified_identity_profile"
+      ],
+      "borrowed_fields": [
+        "case context from document_check_case"
+      ],
+      "inferred_roles": [
+        "case owner"
+      ]
+    },
+    "actors": [
+      "case owner"
+    ],
+    "action_actors": {
+      "record": [
+        "case owner"
+      ],
+      "archive": [
+        "case owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "document_check_case",
     "document_exception_case",

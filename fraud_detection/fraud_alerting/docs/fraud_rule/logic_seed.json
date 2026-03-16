@@ -55,7 +55,9 @@
       "workflow_state"
     ],
     "field_purposes": {
-      "workflow_state": "lifecycle_state"
+      "workflow_state": "lifecycle_state",
+      "related_fraud_alert": "relation_collection",
+      "related_watchlist_match": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -91,6 +93,8 @@
     }
   },
   "workflow_hints": {},
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "fraud_alert",
     "watchlist_match"

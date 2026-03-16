@@ -11,7 +11,7 @@ TERMINAL_STATES = ['closed', 'archived']
 ACTION_RULES = {'create': {'allowed_in_states': ['initiated', 'processing', 'passed', 'failed', 'manual_review'], 'transitions_to': None}, 'submit': {'allowed_in_states': ['initiated', 'processing', 'passed', 'failed', 'manual_review'], 'transitions_to': None}, 'review': {'allowed_in_states': ['initiated', 'processing', 'passed', 'failed', 'manual_review'], 'transitions_to': None}, 'pass': {'allowed_in_states': ['initiated', 'processing', 'passed', 'failed', 'manual_review'], 'transitions_to': None}, 'fail': {'allowed_in_states': ['initiated', 'processing', 'passed', 'failed', 'manual_review'], 'transitions_to': None}, 'manual_review': {'allowed_in_states': ['initiated', 'processing', 'passed', 'failed', 'manual_review'], 'transitions_to': None}, 'close': {'allowed_in_states': ['initiated', 'processing', 'passed', 'failed', 'manual_review'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['initiated', 'processing', 'passed', 'failed', 'manual_review'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['biometric_match_result', 'biometric_event_log', 'fraud_alert'], 'borrowed_fields': ['subject/provider context from linked source/setup docs'], 'inferred_roles': ['case owner']}, 'actors': ['case owner'], 'action_actors': {'create': ['case owner'], 'submit': ['case owner'], 'review': ['case owner'], 'close': ['case owner'], 'archive': ['case owner']}}
 
 class WorkflowService:
     def allowed_actions_for_state(self, state: str | None) -> list[str]:

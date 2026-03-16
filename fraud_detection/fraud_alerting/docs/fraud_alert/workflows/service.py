@@ -11,7 +11,7 @@ TERMINAL_STATES = ['closed', 'archived']
 ACTION_RULES = {'create': {'allowed_in_states': ['raised', 'triaged', 'in_review', 'confirmed', 'dismissed'], 'transitions_to': None}, 'triage': {'allowed_in_states': ['raised', 'triaged', 'in_review', 'confirmed', 'dismissed'], 'transitions_to': None}, 'link_case': {'allowed_in_states': ['raised', 'triaged', 'in_review', 'confirmed', 'dismissed'], 'transitions_to': None}, 'dismiss': {'allowed_in_states': ['raised', 'triaged', 'in_review', 'confirmed', 'dismissed'], 'transitions_to': None}, 'close': {'allowed_in_states': ['raised', 'triaged', 'in_review', 'confirmed', 'dismissed'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['raised', 'triaged', 'in_review', 'confirmed', 'dismissed'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['fraud_rule', 'fraud_review_case', 'watchlist_match', 'identity_check_case'], 'borrowed_fields': ['source context from verification/results or payment events'], 'inferred_roles': ['finance officer', 'case owner']}, 'actors': ['finance officer', 'case owner'], 'action_actors': {'create': ['finance officer'], 'close': ['case owner'], 'archive': ['case owner']}}
 
 class WorkflowService:
     def allowed_actions_for_state(self, state: str | None) -> list[str]:

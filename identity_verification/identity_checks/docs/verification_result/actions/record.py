@@ -8,7 +8,7 @@ ACTION_ID = "record"
 ACTION_RULE = {'allowed_in_states': ['received', 'normalized', 'linked'], 'transitions_to': None}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['identity_check_case', 'verified_identity_profile', 'fraud_alert'], 'borrowed_fields': ['provider/check context from identity_check_case'], 'inferred_roles': ['case owner']}, 'actors': ['case owner'], 'action_actors': {'record': ['case owner'], 'archive': ['case owner']}}
 
 def handle_record(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

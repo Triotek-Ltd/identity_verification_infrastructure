@@ -8,7 +8,7 @@ ACTION_ID = "manual_review"
 ACTION_RULE = {'allowed_in_states': ['initiated', 'processing', 'passed', 'failed', 'manual_review'], 'transitions_to': None}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['verification_result', 'verified_identity_profile', 'fraud_alert'], 'borrowed_fields': ['subject context from customer/account/user records where linked'], 'inferred_roles': ['account owner', 'case owner']}, 'actors': ['account owner', 'case owner'], 'action_actors': {'create': ['account owner'], 'submit': ['account owner'], 'review': ['case owner'], 'close': ['account owner'], 'archive': ['account owner']}}
 
 def handle_manual_review(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

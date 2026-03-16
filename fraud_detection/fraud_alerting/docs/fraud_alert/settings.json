@@ -35,7 +35,32 @@
       "show_in_related_panel": true
     }
   ],
-  "lookup_rules": [],
+  "lookup_rules": [
+    {
+      "field_id": "related_fraud_rule",
+      "doc_id": "fraud_rule",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_fraud_review_case",
+      "doc_id": "fraud_review_case",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_watchlist_match",
+      "doc_id": "watchlist_match",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_identity_check_case",
+      "doc_id": "identity_check_case",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    }
+  ],
   "fetch_rules": [],
   "reference_map": {
     "primary_reference_field": "reference_no",
@@ -43,7 +68,12 @@
   },
   "relation_rules": {
     "parent_doc": null,
-    "child_docs": [],
+    "child_docs": [
+      "fraud_rule",
+      "fraud_review_case",
+      "watchlist_match",
+      "identity_check_case"
+    ],
     "show_related_panel": true
   },
   "borrowed_fields": [
@@ -64,6 +94,39 @@
   "runtime_hints": {
     "doc_key": "fraud_alert",
     "supports_related_lookup": true,
-    "supports_fetch_rules": true
+    "supports_fetch_rules": true,
+    "workflow_hints": {
+      "relation_context": {
+        "related_docs": [
+          "fraud_rule",
+          "fraud_review_case",
+          "watchlist_match",
+          "identity_check_case"
+        ],
+        "borrowed_fields": [
+          "source context from verification/results or payment events"
+        ],
+        "inferred_roles": [
+          "finance officer",
+          "case owner"
+        ]
+      },
+      "actors": [
+        "finance officer",
+        "case owner"
+      ],
+      "action_actors": {
+        "create": [
+          "finance officer"
+        ],
+        "close": [
+          "case owner"
+        ],
+        "archive": [
+          "case owner"
+        ]
+      }
+    },
+    "action_side_effects_file": "side_effects.json"
   }
 }

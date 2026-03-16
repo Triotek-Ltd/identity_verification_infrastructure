@@ -11,7 +11,7 @@ TERMINAL_STATES = ['closed', 'archived']
 ACTION_RULES = {'create': {'allowed_in_states': ['opened', 'assigned', 'investigating', 'confirmed', 'dismissed'], 'transitions_to': None}, 'assign': {'allowed_in_states': ['opened', 'assigned', 'investigating', 'confirmed', 'dismissed'], 'transitions_to': None}, 'investigate': {'allowed_in_states': ['opened', 'assigned', 'investigating', 'confirmed', 'dismissed'], 'transitions_to': None}, 'confirm': {'allowed_in_states': ['opened', 'assigned', 'investigating', 'confirmed', 'dismissed'], 'transitions_to': 'confirmed'}, 'dismiss': {'allowed_in_states': ['opened', 'assigned', 'investigating', 'confirmed', 'dismissed'], 'transitions_to': None}, 'close': {'allowed_in_states': ['opened', 'assigned', 'investigating', 'confirmed', 'dismissed'], 'transitions_to': 'closed'}, 'archive': {'allowed_in_states': ['opened', 'assigned', 'investigating', 'confirmed', 'dismissed'], 'transitions_to': 'archived'}}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['fraud_alert', 'watchlist_match', 'chargeback_case', 'access_exception_case'], 'borrowed_fields': ['source-alert context from fraud_alert'], 'inferred_roles': ['case owner']}, 'actors': ['case owner'], 'action_actors': {'create': ['case owner'], 'assign': ['case owner'], 'confirm': ['case owner'], 'close': ['case owner'], 'archive': ['case owner']}}
 
 class WorkflowService:
     def allowed_actions_for_state(self, state: str | None) -> list[str]:

@@ -8,7 +8,7 @@ ACTION_ID = "close"
 ACTION_RULE = {'allowed_in_states': ['raised', 'triaged', 'in_review', 'confirmed', 'dismissed'], 'transitions_to': 'closed'}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['fraud_rule', 'fraud_review_case', 'watchlist_match', 'identity_check_case'], 'borrowed_fields': ['source context from verification/results or payment events'], 'inferred_roles': ['finance officer', 'case owner']}, 'actors': ['finance officer', 'case owner'], 'action_actors': {'create': ['finance officer'], 'close': ['case owner'], 'archive': ['case owner']}}
 
 def handle_close(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

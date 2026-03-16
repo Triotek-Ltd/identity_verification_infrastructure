@@ -54,7 +54,10 @@
     ],
     "field_purposes": {
       "workflow_state": "lifecycle_state",
-      "expiry_refresh_date": "schedule_marker"
+      "expiry_refresh_date": "schedule_marker",
+      "related_identity_check_case": "relation_collection",
+      "related_verification_result": "relation_collection",
+      "related_watchlist_match": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -87,7 +90,34 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "identity_check_case",
+        "verification_result",
+        "watchlist_match"
+      ],
+      "borrowed_fields": [
+        "normalized attribute values from verification_result"
+      ],
+      "inferred_roles": [
+        "case owner"
+      ]
+    },
+    "actors": [
+      "case owner"
+    ],
+    "action_actors": {
+      "create": [
+        "case owner"
+      ],
+      "archive": [
+        "case owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "identity_check_case",
     "verification_result",

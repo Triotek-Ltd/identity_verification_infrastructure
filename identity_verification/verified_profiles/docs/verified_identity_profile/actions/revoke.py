@@ -8,7 +8,7 @@ ACTION_ID = "revoke"
 ACTION_RULE = {'allowed_in_states': ['active', 'expired', 'revoked'], 'transitions_to': None}
 
 STATE_FIELD = 'workflow_state'
-WORKFLOW_HINTS = {}
+WORKFLOW_HINTS = {'relation_context': {'related_docs': ['identity_check_case', 'verification_result', 'watchlist_match'], 'borrowed_fields': ['normalized attribute values from verification_result'], 'inferred_roles': ['case owner']}, 'actors': ['case owner'], 'action_actors': {'create': ['case owner'], 'archive': ['case owner']}}
 
 def handle_revoke(payload: dict, context: dict | None = None) -> dict:
     context = context or {}

@@ -28,7 +28,26 @@
       "show_in_related_panel": true
     }
   ],
-  "lookup_rules": [],
+  "lookup_rules": [
+    {
+      "field_id": "related_verification_result",
+      "doc_id": "verification_result",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_verified_identity_profile",
+      "doc_id": "verified_identity_profile",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    },
+    {
+      "field_id": "related_fraud_alert",
+      "doc_id": "fraud_alert",
+      "lookup_mode": "multiple",
+      "purpose": "relation_collection"
+    }
+  ],
   "fetch_rules": [],
   "reference_map": {
     "primary_reference_field": "reference_no",
@@ -36,7 +55,11 @@
   },
   "relation_rules": {
     "parent_doc": null,
-    "child_docs": [],
+    "child_docs": [
+      "verification_result",
+      "verified_identity_profile",
+      "fraud_alert"
+    ],
     "show_related_panel": true
   },
   "borrowed_fields": [
@@ -57,6 +80,44 @@
   "runtime_hints": {
     "doc_key": "identity_check_case",
     "supports_related_lookup": true,
-    "supports_fetch_rules": true
+    "supports_fetch_rules": true,
+    "workflow_hints": {
+      "relation_context": {
+        "related_docs": [
+          "verification_result",
+          "verified_identity_profile",
+          "fraud_alert"
+        ],
+        "borrowed_fields": [
+          "subject context from customer/account/user records where linked"
+        ],
+        "inferred_roles": [
+          "account owner",
+          "case owner"
+        ]
+      },
+      "actors": [
+        "account owner",
+        "case owner"
+      ],
+      "action_actors": {
+        "create": [
+          "account owner"
+        ],
+        "submit": [
+          "account owner"
+        ],
+        "review": [
+          "case owner"
+        ],
+        "close": [
+          "account owner"
+        ],
+        "archive": [
+          "account owner"
+        ]
+      }
+    },
+    "action_side_effects_file": "side_effects.json"
   }
 }

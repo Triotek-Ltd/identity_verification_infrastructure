@@ -62,7 +62,10 @@
       "transaction_date": "transaction_date",
       "party": "primary_party",
       "currency": "currency_code",
-      "total_amount": "total_amount"
+      "total_amount": "total_amount",
+      "related_fraud_alert": "relation_collection",
+      "related_fraud_review_case": "relation_collection",
+      "related_verified_identity_profile": "relation_collection"
     },
     "search_fields": [
       "title",
@@ -99,7 +102,37 @@
       "archive": "archived"
     }
   },
-  "workflow_hints": {},
+  "workflow_hints": {
+    "relation_context": {
+      "related_docs": [
+        "fraud_alert",
+        "fraud_review_case",
+        "verified_identity_profile"
+      ],
+      "borrowed_fields": [
+        "subject/profile context from linked records"
+      ],
+      "inferred_roles": [
+        "case owner"
+      ]
+    },
+    "actors": [
+      "case owner"
+    ],
+    "action_actors": {
+      "create": [
+        "case owner"
+      ],
+      "review": [
+        "case owner"
+      ],
+      "archive": [
+        "case owner"
+      ]
+    }
+  },
+  "downstream_effects": [],
+  "action_side_effects_file": "side_effects.json",
   "related_docs": [
     "fraud_alert",
     "fraud_review_case",
